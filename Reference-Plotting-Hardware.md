@@ -1,13 +1,13 @@
 
-These are machines that work well to quickly create plots in parallel. These serve as starting points to think about acquiring or modifying existing systems to be good plotting machines on a TBs of plots created per day basis. You don't need this level of hardware to then farm plots that have been generated however. For that a [Raspberry Pi](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Raspberry-Pi) is enough.
+These are machines that work well to quickly create plots in parallel. These serve as starting points to think about acquiring or modifying existing systems to be good plotting machines on a TBs of plots created per day basis. You don't need this level of hardware to then farm plots that have been generated however. For that a Raspberry Pi is enough.
 
-* [Tranzact budget plotting desktop guide](https://docs.google.com/document/d/18a5_MO88hv_DL_644OGFoCiKnpR9udl-PAWKlyIqqQU/edit?usp=sharing)
+* [Budget plotting desktop guide](https://docs.google.com/document/d/18a5_MO88hv_DL_644OGFoCiKnpR9udl-PAWKlyIqqQU/edit?usp=sharing)
 
-* [Tranzact plotting basics](https://www.tranzact.net/2021/02/22/plotting-basics.html)
+* [Plotting basics](https://www.chia.net/2021/02/22/plotting-basics.html)
 
 Plotting can be done on consumer systems (laptops), but is much faster done on high-end desktops, workstations, and servers. Plotting takes scaling for CPU cores to improve the parallelism (this is -r number of threads, or number of parallel processes), scaling in DRAM per process, and fast SSDs or many small 10k hard drives for temporary storage space.
 
-The amount of DRAM and temp space changed in [1.0.4](https://tranzactdecentral.com/tranzact-plotting-improvements-in-version-1-04/). The new table below reflects the values in the GUI. You need at least one CPU core (but you can use r to increase thread count speeding up phase 1), and the DRAM and temp space below per plot. The easy math for a system is to take the number of cores and use that as the target for number of processes to run in parallel, the multiply the temp space and DRAM requirements by that to find the minimum amount.
+The amount of DRAM and temp space changed in [1.0.4](https://chiadecentral.com/chia-plotting-improvements-in-version-1-04/). The new table below reflects the values in the GUI. You need at least one CPU core (but you can use r to increase thread count speeding up phase 1), and the DRAM and temp space below per plot. The easy math for a system is to take the number of cores and use that as the target for number of processes to run in parallel, the multiply the temp space and DRAM requirements by that to find the minimum amount.
 
 | K-value | DRAM (MiB) | Temp Space (GiB) | Temp Space (GB) |
 | ------- | ---------- | ---------------- | --------------- |

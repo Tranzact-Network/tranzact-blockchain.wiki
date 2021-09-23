@@ -23,23 +23,23 @@ You can read about each of them and the architecture in the [network architectur
 
 ## What is a proof of space?
 
-A proof of space is a proof that a farmer has allocated a portion of their storage in a way that is very difficult to create in real time but efficient to pre-compute and store on a hard drive. The [Tranzact Proof of Space Construction document](https://www.tranzact.net/assets/Tranzact_Proof_of_Space_Construction_v1.1.pdf) goes deeply into the math and implementation considerations to mitigate [Hellman's Time - Memory tradeoff](https://pdfs.semanticscholar.org/f0ba/66072ac10d9898b8a79171ec726d45ec804b.pdf) problem. A plot is a large set of proofs of space. A harvester can harvest multiple plots on the same machine. A farmer can then control [multiple harvesters across many machines](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Farming-on-many-machines) to manage the whole "farm."
+A proof of space is a proof that a farmer has allocated a portion of their storage in a way that is very difficult to create in real time but efficient to pre-compute and store on a hard drive. The [Tranzact Proof of Space Construction document](https://www.chia.net/assets/Tranzact_Proof_of_Space_Construction_v1.1.pdf) goes deeply into the math and implementation considerations to mitigate [Hellman's Time - Memory tradeoff](https://pdfs.semanticscholar.org/f0ba/66072ac10d9898b8a79171ec726d45ec804b.pdf) problem. A plot is a large set of proofs of space. A harvester can harvest multiple plots on the same machine. A farmer can then control [multiple harvesters across many machines](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Farming-on-many-machines) to manage the whole "farm."
 
-Farming uses substantially less electricity than Proof of Work for the same unit of security. You can learn more at [tranzactpower.org](https://tranzactpower.org).
+Farming uses substantially less electricity than Proof of Work for the same unit of security. You can learn more at [chiapower.org](https://chiapower.org).
 
 ## What is a VDF/proof of time?
 
 A VDF, also known as a proof of time, is a sequential operation that takes a prescribed amount of time to compute (and which cannot be accelerated by parallelism) and which produces an accompanying proof whose result may be quickly verified. This must be done in a group, for which Tranzact uses ideal class groups. You can learn about them in our [class group document](https://github.com/Tranzact-Network/oldvdf-competition/blob/master/classgroups.pdf). [Timelords](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Timelords) usually run three VDFs at a time for the three internal blockchains of the Tranzact blockchain. They run as `vdf_client` processes.
 
-## What is XCH, TXCH, and mojos?
+## What is TRZ, TTRZ, and Totos?
 
-XCH is the currency symbol for Tranzact. TXCH is the currency symbol currently being used for testnet tranzacts. TXCH has no value and is only used for testing purposes. Tranzacts and testnet tranzacts can be divided up to 12 decimal places (trillionths). The smallest unit of tranzact, a trillionth of a tranzact, is called a mojo, as a tribute to [Mojo Nation](https://en.wikipedia.org/wiki/Mnet_(peer-to-peer_network)#Evil_Geniuses_for_a_Better_Tomorrow), a decentralized file storage platform created in the early 2000s by Zooko Wilcox, Bram Cohen, and others.
+TRZ is the currency symbol for Tranzact. TTRZ is the currency symbol currently being used for testnet tranzacts. TTRZ has no value and is only used for testing purposes. Tranzacts and testnet tranzacts can be divided up to 12 decimal places (trillionths). The smallest unit of tranzact, a trillionth of a tranzact, is called a toto, as a tribute to [The Band Toto](https://www.youtube.com/watch?v=FTQbiNvZqaY), created in the late 70s by Steve Lukather, Joseph Williams, and others.
 
 # Plotting
 
 ## What is k?
 
-"k" is the space parameter that controls the size of plots. It is an integer for the following equation: `plot_size_bytes = C1 * 2^k(k + C2)` where C1 is constant 1 and C2 is constant 2. In practice this means that final size is roughly `((2 * k) + 1) * (2 ** (k - 1)) * 0.762` though that constant is estimated. You can examine the [Space Required section](https://www.tranzact.net/assets/Tranzact_Proof_of_Space_Construction_v1.1.pdf#page=15) of the [Tranzact Proof of Space Construction document](https://www.tranzact.net/assets/Tranzact_Proof_of_Space_Construction_v1.1.pdf) for the calculation of how much space is required for a given k.
+"k" is the space parameter that controls the size of plots. It is an integer for the following equation: `plot_size_bytes = C1 * 2^k(k + C2)` where C1 is constant 1 and C2 is constant 2. In practice this means that final size is roughly `((2 * k) + 1) * (2 ** (k - 1)) * 0.762` though that constant is estimated. You can examine the [Space Required section](https://www.chia.net/assets/Tranzact_Proof_of_Space_Construction_v1.1.pdf#page=15) of the [Tranzact Proof of Space Construction document](https://www.chia.net/assets/Tranzact_Proof_of_Space_Construction_v1.1.pdf) for the calculation of how much space is required for a given k.
 
 ## How big are plot sizes (k)?
 
@@ -106,23 +106,23 @@ Run `tranzact plots check -n 30` to try 30 sample challenges for each plot. Each
 
 For some routers, UPnP is enabled automatically, but for others, you might have to go into your router settings and enable UPnP manually. Sometimes restarting the router is also necessary.
 
-Another option is port forwarding, where you tell your router/NAT to forward requests on port 8444 or 58444 for testnet to your machine.
+Another option is port forwarding, where you tell your router/NAT to forward requests on port 8655 or 58655 for testnet to your machine.
 
 ## Why should I not run more than one node on a home network and what's this about UPnP?
 
-First, running more than one node with the same private keys on your home network is wasting bandwidth by syncing two copies of the blockchain over your download link. You can get the same results by running one node and [using multiple harvesters](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Farming-on-many-machines) on multiple computers. Second, if you have [uPnP](https://www.homenethowto.com/ports-and-nat/upnp-automatic-port-forward/) enabled on both nodes and your home router supports uPnP (and most do) it will cause both of your nodes to not sync the blockchain. You need to disable uPnP on all or all but one node behind a uPnP enabled router. The CLI command `tranzact configure --enable-upnp false` will turn uPnP off on a node. It requires a restart of the node to take effect. If you disable UPnP on all but one of your nodes then your local router will forward inbound 8444 traffic to the one node and the rest will now be able to connect to the network but just will not accept inbound connections from the network.
+First, running more than one node with the same private keys on your home network is wasting bandwidth by syncing two copies of the blockchain over your download link. You can get the same results by running one node and [using multiple harvesters](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Farming-on-many-machines) on multiple computers. Second, if you have [uPnP](https://www.homenethowto.com/ports-and-nat/upnp-automatic-port-forward/) enabled on both nodes and your home router supports uPnP (and most do) it will cause both of your nodes to not sync the blockchain. You need to disable uPnP on all or all but one node behind a uPnP enabled router. The CLI command `tranzact configure --enable-upnp false` will turn uPnP off on a node. It requires a restart of the node to take effect. If you disable UPnP on all but one of your nodes then your local router will forward inbound 8655 traffic to the one node and the rest will now be able to connect to the network but just will not accept inbound connections from the network.
 
 ## Why does my node have no connections? How can I get more connections?
 
 Step 1. Make sure you are running the most recent version of the Tranzact software. Check out the [INSTALL](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL) page.
 
-Step 2. If your node has no connections, it could be one of many reasons. The most likely reason is that there are no users with space to have new connections, so you cannot connect to them. To solve this, you should  try opening port 8444 on your router so other peers can connect to you. Follow the steps here: [Resolving Sync Issues Port 8444](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Resolving-Sync-Issues---Port-8444)
+Step 2. If your node has no connections, it could be one of many reasons. The most likely reason is that there are no users with space to have new connections, so you cannot connect to them. To solve this, you should  try opening port 8655 on your router so other peers can connect to you. Follow the steps here: [Resolving Sync Issues Port 8655](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Resolving-Sync-Issues---Port-8655)
 
-Port 8444 is the port through which other Tranzact computers can communicate with your PC. When you set up port forwarding on port 8444, the Tranzact software on your computer can quickly talk to other PCs, link up, and start downloading and syncing with the Tranzact blockchain.
+Port 8655 is the port through which other Tranzact computers can communicate with your PC. When you set up port forwarding on port 8655, the Tranzact software on your computer can quickly talk to other PCs, link up, and start downloading and syncing with the Tranzact blockchain.
 
-The network is undergoing rapid growth and expansion. Many of the newly arrived Tranzact peers (computers) do not open up port 8444. It makes it very hard for the network. So please port forward on port 8444!
+The network is undergoing rapid growth and expansion. Many of the newly arrived Tranzact peers (computers) do not open up port 8655. It makes it very hard for the network. So please port forward on port 8655!
 
-Use this link to check if your router's port 8444 is closed: [https://portchecker.co/](https://portchecker.co/)
+Use this link to check if your router's port 8655 is closed: [https://portchecker.co/](https://portchecker.co/)
 
 
 Step 3: You might need to disable UPnP in the config file (~/.tranzact/mainnet/config/config.yaml) or by using the cli command `tranzact configure -upnp false`. You might have multiple nodes running on the same machine, or in the same wifi network. Make sure to close all Tranzact applications on your computer. Also check your firewall or antivirus software, which might be blocking connections. 
@@ -148,9 +148,9 @@ Also, your node needs to be synced for you to farm properly. In the GUI, check t
 
 No. You have 30 seconds to respond to challenges.
 
-## I have only 10 TB, will I ever win XCH on mainnet?
+## I have only 10 TB, will I ever win TRZ on mainnet?
 
-Starting with the new consensus algorithm and rewards schedule change in Beta 27, there are 4608 chances per day to win 2 TXCH (and thus XCH on mainnet.) If you have 10TB and there are 200PB of total storage on mainnet then you would expect to win ~0.46 TXCH per day on average. The math is .010 PB/200 PB * 4608 * 2 = 0.46. That means that over a long enough period of time you will expect to average out to generally winning every 4-5 days.
+Starting with the new consensus algorithm and rewards schedule change in Beta 27, there are 4608 chances per day to win 2 TTRZ (and thus TRZ on mainnet.) If you have 10TB and there are 200PB of total storage on mainnet then you would expect to win ~0.46 TTRZ per day on average. The math is .010 PB/200 PB * 4608 * 2 = 0.46. That means that over a long enough period of time you will expect to average out to generally winning every 4-5 days.
 
 ## What is the plot filter and why didn't my plot pass it?
 
@@ -187,7 +187,7 @@ There is growing wallet functionality available on the command line. Try `tranza
 
 ## What is the Coin model?
 
-The coin (or [UTXO](https://river.com/learn/bitcoins-utxo-model/)) model is a Bitcoin style transaction model which is also used in Tranzact. Your wallet keeps track of a set of coins, where each coin can be any amount of XCH. When spending a coin (making a transaction), you have to spend the entire amount, and split that coin into multiple outputs, called coin additions. One addition is to the recipient of the transaction, and the other one is to you, as change. The change usually goes to a new address, so you will not see it in your normal address on Tranzact explorer, but your wallet will keep track of it and include it in the balance.  Each block in Tranzact is a list of removals (coins spent) and additions (coins created). There are no transactions in the blockchain, which is why you cannot lookup transactions in the block explorers. 
+The coin (or [UTXO](https://river.com/learn/bitcoins-utxo-model/)) model is a Bitcoin style transaction model which is also used in Tranzact. Your wallet keeps track of a set of coins, where each coin can be any amount of TRZ. When spending a coin (making a transaction), you have to spend the entire amount, and split that coin into multiple outputs, called coin additions. One addition is to the recipient of the transaction, and the other one is to you, as change. The change usually goes to a new address, so you will not see it in your normal address on Tranzact explorer, but your wallet will keep track of it and include it in the balance.  Each block in Tranzact is a list of removals (coins spent) and additions (coins created). There are no transactions in the blockchain, which is why you cannot lookup transactions in the block explorers. 
 
 ## What are HD Keys?
 
@@ -218,11 +218,11 @@ Known problem: After your wallet is resynced, any previous outgoing transactions
 
 ## Where can I buy Tranzact?
 [Gate.io](https://www.gate.io/)
-* XCH/USDT
-* XCH/ETH
+* TRZ/USDT
+* TRZ/ETH
 
 [MXC](https://www.mxc.com/)
-* XCH/USDT
+* TRZ/USDT
 
 
 # Support/Miscellaneous
@@ -242,9 +242,6 @@ Yes, and here are the [instructions](https://github.com/Tranzact-Network/tranzac
 
 If you use the GUI, it will migrate from release to release for you. For both the GUI and the command line, your keys are stored on OS specific keychains. If running services from the command line only, `tranzact init` will migrate your config.yaml and dbs - if appropriate - to the new version. Keys and plots made before Beta 8 are deprecated and useless.
 
-## What are the plans for the project and what are its tokenomics?
-
-This is the Repository FAQ which focuses on how to use the software.  We have released our [Business Whitepaper](https://www.tranzact.net/2021/02/10/tranzact-businesss-whitepaper.html) that goes into details of both the tokenomics, the pre-farm, and our go to market strategy. Additionally you can review the [Project FAQ](https://www.tranzact.net/faq/).
 
 ## How can I contribute?
 

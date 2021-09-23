@@ -1,8 +1,8 @@
 To install the tranzact-blockchain, follow the instructions according to your operating system.
 After installing, follow the remaining instructions in the [Quick Start Guide](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Quick-Start-Guide) to run the software. You should read the [release notes](https://github.com/Tranzact-Network/tranzact-blockchain/releases) and the wiki/repository [FAQ](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/FAQ).
 
-| Jump to: | [Windows](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#Windows) |[MacOS](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#MacOS) | [Ubuntu](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#ubuntudebian) | [CentOS / Red Hat](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#centosred-hatfedora) | [WSL2](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#WSL2) | [Amazon Linux 2](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#amazon-linux-2) | [Other platforms](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#other-install-methods-and-environments) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Jump to: | [Windows](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#Windows) |[MacOS](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#MacOS) | [Ubuntu](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#ubuntudebian) | [CentOS / Red Hat](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#centosred-hatfedora) | [WSL2](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#WSL2) | [Amazon Linux 2](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#amazon-linux-2) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
  
 All keys and plots from version prior to Beta 8 (released July 16, 2020) are deprecated and can be deleted. Plots from both Beta 8 and newer should work on mainnet. 
 
@@ -23,11 +23,11 @@ The Tranzact plotting process takes multiple of hours to complete. If the comput
 
 ## Updating from Release Candidate to 1.0:
 
-Keys and configs from RC3 and newer should automatically migrate. For more details, read the [FAQ](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/FAQ#how-do-i-upgrade-and-keep-my-keys-and-plots). **No testnet/TXCH coins migrate to mainnet. Mainnet coins are forever, however.**
+Keys and configs from RC3 and newer should automatically migrate. For more details, read the [FAQ](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/FAQ#how-do-i-upgrade-and-keep-my-keys-and-plots). **No testnet/TTRZ coins migrate to mainnet. Mainnet coins are forever, however.**
 
 # Windows
 
-Install the Windows installer - [Tranzact Blockchain Windows](https://download.tranzact.net/latest/Setup-Win64.exe)
+Install the Windows installer - [Latest Releases](https://github.com/Tranzact-Network/tranzact-blockchain/releases)
 
 As the Tranzact code signing certificate is new you will likely have to ask to keep the download and when you run the installer, you will have to choose "More Info" and "Run Anyway" to be able to run the installer. There is no need to use the command line. Some Windows anti-virus applications are seeing the download as a false positive. You can see the entire source code and build method here so we think it's safe for you to ask those tools to ignore it. Running the installer while plotting on a previous version will stop your plotting process, so be careful.
 
@@ -36,7 +36,7 @@ You can now proceed to the [Quick Start Guide](https://github.com/Tranzact-Netwo
 # macOS
 macOS Mojave (10.14.x) or newer is required.
 
-Install the macOS .dmg installer - [Tranzact Blockchain MacOS](https://download.tranzact.net/latest/Setup-MacOS.dmg)
+Install the macOS .dmg installer - [Latest Releases](https://github.com/Tranzact-Network/tranzact-blockchain/releases)
 
 When the installer first runs it will import or create multiple keys and add them to the macOS keychain. You may be prompted up to 3 times for your password. We suggest choosing "always allow."
 
@@ -58,7 +58,7 @@ npm run electron &
 
 # Ubuntu/Debian
 
-We have an [experimental GUI installer](https://download.tranzact.net/latest/x86_64-Ubuntu-gui) (x86_64) for Ubuntu 18.04 Desktop and newer and Debian Buster w GUI and newer. There is also an experimental [GUI installer for ARM64](https://download.tranzact.net/latest/ARM64-Ubuntu-gui) Ubuntu and Debian/Raspberry Pi OS 64. Binary CLI tools can be found in `/usr/lib/tranzact-blockchain/resources/app.asar.unpacked/daemon/`
+We have an [experimental GUI installer](https://github.com/Tranzact-Network/tranzact-blockchain/releases) (x86_64) for Ubuntu 18.04 Desktop and newer and Debian Buster w GUI and newer. There is also an experimental [GUI installer for ARM64](https://github.com/Tranzact-Network/tranzact-blockchain/releases) Ubuntu and Debian/Raspberry Pi OS 64. Binary CLI tools can be found in `/usr/lib/tranzact-blockchain/resources/app.asar.unpacked/daemon/`
 
 Follow below install instructions for Ubuntu 20.04 LTS. If you are installing on Ubuntu 18.04 LTS you should use Python 3.7 instead: `sudo apt-get install python3.7-venv python3.7-distutils python3.7-dev git lsb-release -y`
 ```bash
@@ -132,7 +132,7 @@ If all else fails, rebooting the machine and restarting the tranzact daemon/proc
 
 # CentOS/Red Hat/Fedora
 
-We have an experimental [GUI installer](https://download.tranzact.net/latest/x86_64-Redhat-gui) for RH/CentOS 8.0 and Fedora 28 and newer.
+We have an experimental [GUI installer](https://github.com/Tranzact-Network/tranzact-blockchain/releases) for RH/CentOS 8.0 and Fedora 28 and newer.
 
 ```bash
 sudo yum install epel-release -y
@@ -164,26 +164,6 @@ sh install-gui.sh
 cd tranzact-blockchain-gui
 npm run build
 npm run electron
-
-# Or install from binary wheels
-curl -sL https://rpm.nodesource.com/setup_10.x | sudo bash -
-sudo yum install -y nodejs
-
-python3.7 -m venv venv
-ln -s venv/bin/activate
-. ./activate
-pip install --upgrade pip
-pip install -i https://hosted.tranzact.net/simple/ miniupnpc==2.1 setproctitle==1.1.10
-
-pip install tranzact-blockchain==1.2.1
-
-```
-
-Or, combining the last two steps into one, try
-
-```
-pip install --extra-index-url https://hosted.tranzact.net/simple/ tranzact-blockchain==1.2.1 miniupnpc==2.1
-```
 
 # WSL2
 
@@ -264,66 +244,3 @@ sh install.sh
 
 . ./activate
 
-
-# Or install tranzact-blockchain as a binary package
-curl -sL https://rpm.nodesource.com/setup_10.x | sudo bash -
-sudo yum install -y nodejs
-
-python3.7 -m venv venv
-ln -s venv/bin/activate
-. ./activate
-pip install --upgrade pip
-pip install -i https://download.tranzact.net/simple/ miniupnpc==2.1 setproctitle==1.1.10
-
-pip install tranzact-blockchain==1.2.1
-```
-
-# Other install methods and environments
-* [Raspberry Pi 4](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Raspberry-Pi)
-* [Docker](https://github.com/orgs/Tranzact-Network/packages/container/package/tranzact)
-* [FreeBSD Install](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/FreeBSD-Install)
-* [Ubuntu Binary Install](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Ubuntu-Binary-Install)
-* [OpenBSD Install](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/OpenBSD-Install)
-
-
-You need Python 3.7 or newer.
-
-Tranzact strives to provide [binary wheels](https://pythonwheels.com/) for modern systems. If your system does not have binary wheels, you may need to install development tools to build some Python extensions from source. If you're attempting to install from source, setting the environment variable BUILD_VDF_CLIENT to N will skip trying to build Timelord components that aren't very cross platform, e.g. `export BUILD_VDF_CLIENT=N`.
-
-## Create a virtual environment
-
-Your installation goes inside a [virtual environment](https://docs.python-guide.org/dev/virtualenvs/).
-
-There are lots of ways to create and manage a virtual environment. This is just one.
-
-```bash
-python3.7 -m venv venv
-source venv/bin/activate
-pip install --upgrade pip
-```
-
-Wheels can be in source or binary format. Binary wheels are specific to an operating system and python version number. Source wheels require development tools.
-
-Tranzact hosts some binary wheels that are not available from [PyPI](https://pypi.org/). This step is optional, but it may succeed where building from source can take a while or fail in hard-to-debug ways. If wheels are not available for your system, this step will fail. But you can try it anyway.
-
-```bash
-pip install -i https://hosted.tranzact.net/simple/ miniupnpc==2.1 setproctitle==1.1.10
-```
-
-Install tranzact-blockchain.
-
-```bash
-pip install tranzact-blockchain==1.2.1
-```
-
-Before you use tranzact-blockchain in future, you must "enter" your virtual environment.
-
-```bash
-source venv/bin/activate
-tranzact -h
-```
-
-
-# Testnets
-To join the testnets, we recommend you keep a separate environment by prepending `TRANZACT_ROOT="~/.tranzact/testnetx"` to all
-of your cli commands. For example, `TRANZACT_ROOT="~/.tranzact/testnet7 tranzact init`. An easier way to do this, is to just `export TRANZACT_ROOT="~/.tranzact/testnet7"` so all commands will use testnet7 instead of mainnet.  You should also update all config values to the testnet values, by doing `tranzact configure -t true`. 

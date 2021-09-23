@@ -21,12 +21,6 @@ Dont worry about other K sizes, K 32 is minimum, larger doesn't have an advantag
 
 Can I just buy tranzact? Until transactions start you can't securely spend tranzact. Any deals before then are off-chain and no guarantees about safety, just a person to person handshake worth of trust. 
 
-When will it be on exchanges? The people who run the Tranzact Networks company have said 
-"Please check out the Business Whitepaper and the Zooms - https://www.tranzact.net/2021/02/10/tranzact-businesss-whitepaper.html"
-Until transactions start, nobody can transfer any tranzact with the security of the blockchain and it can't be listed on exchanges.
-
-If you join KeyBase.io tranzact_network.public then don't @ people directly and join #general to talk about Tranzact, join #beginner for noob questions, join #support for problems with the software.
-
 Plot issues?
 to plot you need 357gb of temporary space, faster the better. This is the command option -t or temp space.
 Hard drives are slower than sata ssd are slower than m.2 or nvme drives are slower than datacenter pcie nvme ssds.

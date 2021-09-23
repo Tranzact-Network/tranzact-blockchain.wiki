@@ -1,6 +1,6 @@
 # Security Considerations
 
-Exposing a Tranzact daemon to the network is an advanced configuration. This allows other computers to communicate with the Tranzact daemon, including the ability to create transactions and send XCH.
+Exposing a Tranzact daemon to the network is an advanced configuration. This allows other computers to communicate with the Tranzact daemon, including the ability to create transactions and send TRZ.
 
 **If you do not know how to configure and properly secure a computer network _do not_ use a remote daemon.**
 

@@ -109,7 +109,7 @@ The following are data collected from plotting using the older and slower beta b
 
 ## Beta 8 thru Beta 13
 
-These results from various machines should give a sense of how long and how much space a plot will take on different hardware. The first section is from Beta 1.8 or newer. Historical data is below and is currently still useful at the Beta 1.8 stage. Please add yours here or post the details in the #testnet channel of the [Keybase Chat](https://keybase.io/team/tranzact_network.public). The theory and process of plotting are described in the [Tranzact Proof of Space Construction](https://www.tranzact.net/assets/proof_of_space.pdf) document.
+These results from various machines should give a sense of how long and how much space a plot will take on different hardware. The first section is from Beta 1.8 or newer. Historical data is below and is currently still useful at the Beta 1.8 stage. Please add yours here or post the details in the #testnet channel of the [Discord Chat](https://discord.gg/r2HGpA73EU). 
 
 estimated space = 0.762 * k * 2^k bytes
 | k | space GiB | temp GiB | space GB | temp GB |

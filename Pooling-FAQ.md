@@ -9,17 +9,17 @@ You can update by installing Tranzact 1.2+ and following the instructions in the
 
 
 ## Will I need to replot to use the official pooling protocol?
-Yes. Anyone who wants to join a pool will need to create new K32 or above portable plots. This new plot format allows you to switch between pools and self-pooling with a cooldown of ~30 minutes (100 blocks) between each switch. Each switch between pools will require a transaction with a smart contract on the blockchain. Our recommendation is to slowly replace your existing plots with portable plots one by one, so you still have a chance to win XCH while you convert to all portable plots.
+Yes. Anyone who wants to join a pool will need to create new K32 or above portable plots. This new plot format allows you to switch between pools and self-pooling with a cooldown of ~30 minutes (100 blocks) between each switch. Each switch between pools will require a transaction with a smart contract on the blockchain. Our recommendation is to slowly replace your existing plots with portable plots one by one, so you still have a chance to win TRZ while you convert to all portable plots.
 
 ## What is a plot NFT?
 A plot NFT (Non Fungible Token), is a smart coin or token on the blockchain, which allows a user to manage their membership in a pool. User's can assign the plot NFT to any pool they want, at any point. When plotting, a plot NFT can be selected, and the plot will be tied to that plot NFT forever. NFTs are "non-fungible" because they are not interchangeable; each plot NFT represents a unique pool contract.
 
 
-## Will I need pay XCH to create a plot NFT or switch pools?
-Each plot NFT you create will require a minimum of 1 mojo (1 trillionth of a XCH) + transaction fee. For switching pools, you need to pay only a transaction fee. to switch pools. On the first few days of pool launch on mainnet, it's likely you can use 0 transaction fee. For those who don't have any XCH, you can get 100 mojos from Tranzact's official faucet: https://faucet.tranzact.net/
+## Will I need pay TRZ to create a plot NFT or switch pools?
+Each plot NFT you create will require a minimum of 1 toto (1 trillionth of a TRZ) + transaction fee. For switching pools, you need to pay only a transaction fee. to switch pools. On the first few days of pool launch on mainnet, it's likely you can use 0 transaction fee. For those who don't have any TRZ, you can get 100 totos from Tranzact's official faucet: https://faucet.tranzact.network/
 
 ## Can I farm with both OG (original) plots and portable plots?
-Yes. The farmer will support both OG plots and portable plots on one machine. For OG plots, the 0.25XCH and 1.75XCH will both be sent to the farmer. The OG plots will not be affected in any way by the plot NFTs or new plots that you create.
+Yes. The farmer will support both OG plots and portable plots on one machine. For OG plots, the 0.25TRZ and 1.75TRZ will both be sent to the farmer. The OG plots will not be affected in any way by the plot NFTs or new plots that you create.
 
 ## How do I assign portable plots to a pool?
 First you will create a Plot NFT (devs call this singleton in their code) in the new pools tab in the GUI. When you create a new portable plot, you must assign it a specific Plot NFT (for those using CLI, this replaces the Pool Public Key `-p` with a Pool Contract Address `-c`). All plots created with the same Plot NFT can then be assigned to a pool for farming. You can have many plot NFTs on the same key.
@@ -28,13 +28,14 @@ First you will create a Plot NFT (devs call this singleton in their code) in the
 A user can have one or more keys on a machine running Tranzact. A key is represented by the private information (24 words) and the public identifier called the `fingerprint`. When using the GUI or the CLI, you can only log in to one key at a time. Each key must be synced separately, and you can check if it is synced by clicking on the "wallet" tab. Each key can also have 1 or more wallets associated with it. The standard wallet, which controls your Tranzact, is created by default. You can also create as many Plot NFTs as you want, which are also wallets, and each have their own "wallet id" as well, and they are tied to the key that you used to create them. In the CLI, you use both `fingerprint` and `wallet_id` to perform operations on Plot NFTs, which represent the key and wallet ID for that Plot NFT.
 
 ## How is Tranzact pooling different from other cryptos?
-Tranzact has three major differences from most other crypto pooling protocol: 1) Joining pools are permissionless. You do not need to sign up to an account on a pool server before joining. 2) Farmers receive 1/8th of XCH rewards plus transaction fees, while the pool receives 7/8th of XCH rewards to redistribute (minus pool fees) amongst all pool participants. 3) The farmer with the winning proof will farm the block, not the pool server.
+Tranzact has three major differences from most other crypto pooling protocol: 1) Joining pools are permissionless. You do not need to sign up to an account on a pool server before joining. 2) Farmers receive 1/8th of TRZ rewards plus transaction fees, while the pool receives 7/8th of TRZ rewards to redistribute (minus pool fees) amongst all pool participants. 3) The farmer with the winning proof will farm the block, not the pool server.
 
 ## How can I start my own pool?
-If you have experience writing pool server code for another crypto, adapting that pool code with Tranzact's reference pool code will be straight forward. We only recommend people who have good OPSEC and business experience to run public pool servers. Depending what country you operate your pooling business, you may be subject to tax, AML and KYC laws specific to your jurisdiction. All pools will be targeted by hackers due to the profitability of XCH and you may be legally liable if you have any losses.
-
+If you have experience writing pool server code for another crypto, adapting that pool code with Tranzact's reference pool code will be straight forward. We only recommend people who have good OPSEC and business experience to run public pool servers. Depending what country you operate your pooling business, you may be subject to tax, AML and KYC laws specific to your jurisdiction. All pools will be targeted by hackers due to the profitability of TRZ and you may be legally liable if you have any losses.
+<!--
 ## Where can I find a list of Tranzact pools?
 A crypto community site lists all upcoming Tranzact pools: https://miningpoolstats.stream/tranzact
+-->
 
 ## Can I advertise my pool in Keybase?
 You can only advertise your pool in Keybase @tranzact_network.public#pools once a day. If you're spammy, mods will warn you and then ban you if you persist.
@@ -46,27 +47,22 @@ Hpool initially created their own version of Tranzact client that has no source 
 We want there to be a healthy ecosystem of competing pools with no privileged official one having an unfair advantage over the others.
 
 ## Can I name my pool tranzactpool.com?
-We are not going to allow pools to use "Tranzact" as the first word or its equivalent (the tranzact pool). You can say things like "a Tranzact pool" though that will probably need a free and easy to get license. Go to https://www.tranzact.net/terms/ to get more information on obtaining a license.
+We are not going to allow pools to use "Tranzact" as the first word or its equivalent (the tranzact pool). You can say things like "a Tranzact pool" though that will probably need a free and easy to get license. Go to https://tranzact.network/terms/ to get more information on obtaining a license.
 
 ## If a pool gets 51% of netspace, can they take over the network?
 No, Tranzact's pooling protocol is designed where the blocks are farmed by individual farmer, but the pooling rewards go to the pool operator's wallet. This ensures that even if a pool has 51% netspace, they would also need to control ALL of the farmer nodes (with the 51% netspace) to do any malicious activity. This will be very difficult unless ALL the farmers (with the 51% netspace) downloaded the same malicious Tranzact client programmed by a Bram like level genius.
 
-## I have more questions, where do I ask?
-Join our dedicated Keybase room: @tranzact_network.public#pools
-
-Friendly reminder: do NOT at `@` or Direct Message (DM) developers or mods. Just post your questions in Keybase and we will answer when we have a moment.
-
 # Technical FAQ
 
 ## Where can I see the Tranzact Pool Reference Code?
-You can find it here: https://github.com/Tranzact-Network/pool-reference.
+You can find it here: https://github.com/Chia-Network/pool-reference.
 The README contains an explanation of how it works, and the specification contains details of how to implement it.
 
 ## What programming language is the reference pool code written in?
 Python
 
 ## How hard is it to adapt Tranzact's reference pool code to my pool code?
-If you've written pool code before, the reference pool code will be easy to understand. It's just replacing PoW concepts with Tranzact's method of evaluating each farmer's participation via PoST and adapting collection and distribution of XCH using Tranzact's smart contracts.
+If you've written pool code before, the reference pool code will be easy to understand. It's just replacing PoW concepts with Tranzact's method of evaluating each farmer's participation via PoST and adapting collection and distribution of TRZ using Tranzact's smart contracts.
 
 ## I am a programmer, but never wrote pool code, will I be able to run a pool with Tranzact's reference pool code?
 If it's your first time writing pool code, we recommend you look at established BTC or ETH pools source code and features they provide users. You are likely going to compete with big time pool operators from those crypto communities who will provide feature rich pools for Tranzact on day one. Examples of features: leaderboards, wallet explorer, random prizes, tiered pool fees, etc.
@@ -101,7 +97,7 @@ There are a few things you can do to the singleton:
 - When a farmer wins a block, the pool rewards will be sent to the p2_singleton_puzzle_hash.
 - Pool will scan blockchain to find new rewards sent to Farmer's singletons.
 - The pool will send a request to claim rewards to the winning Farmer's singleton.
-- Farmer's singleton will send pool rewards XCH to pool_puzzle_hash.
+- Farmer's singleton will send pool rewards TRZ to pool_puzzle_hash.
 - Pool will periodically distribute rewards to farmers that have points
 
 ## How can I tell if the server is receiving enough partials from a particular client? 
@@ -126,7 +122,7 @@ Look at the `win_simulation.py` file.
 No, you can only use plots created for mainnet in mainnet, and same for testnet.
 
 ## Does that mean that forks of Tranzact cannot use these pooling plots?
-Forks of Tranzact can easily use these pooling plots by sending the 1.75XCH to the farmer target address, making them
+Forks of Tranzact can easily use these pooling plots by sending the 1.75TRZ to the farmer target address, making them
 all solo plots. If the alternate blockchain wants to do pooling as well, they need to create a special transaction
 which `reserves` a singleton by providing the `launcher_id`, and launcher spend (including owner signature). Then
 the code can automatically assign this singleton to the user who submitted it.
@@ -136,8 +132,9 @@ Generally, speaking, yes, because the payment system is managed by the pool oper
 ## What are the API methods a pool server needs to support Tranzact clients?
 There are a few API methods that a pool needs to support. They are documented here:
 https://github.com/Tranzact-Network/pool-reference/blob/main/SPECIFICATION.md
-
+<!--
 ## Where can I see the video Technical Q&A on Tranzact Pooling:
 For those interested in the Tranzact Pools for Pool Operators video and presentation, you can find it here: 
 https://youtu.be/XzSZwxowPzw
 https://www.tranzact.net/assets/presentations/2021-06-02_Pooling_for_Pool_Operators.pdf
+-->

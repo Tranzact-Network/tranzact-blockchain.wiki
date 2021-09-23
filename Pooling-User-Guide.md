@@ -5,7 +5,7 @@
 
 Due to the increasing network space (netspace), winning blocks in Tranzact is a very difficult task, and can take months even years for
 users with multiple hard drives farming Tranzact. Pooling can allow you to win consistently, in small amounts. For example,
-a user earning 2XCH per 20 weeks while solo farming, can instead earn 0.1XCH per week, in a much more consistent schedule.
+a user earning 2TRZ per 20 weeks while solo farming, can instead earn 0.1TRZ per week, in a much more consistent schedule.
 
 The Tranzact pooling protocol allows you to assign plots to a "Plot NFT", which is kind of like a contract on the blockchain
 which you control, and in which you can set your currently assigned pool. You can also change the pool that the Plot NFT
@@ -16,7 +16,7 @@ each of its members (the farmers), and whenever one of the members wins a block,
 the amount of space that each farmer contributed.
 
 Therefore, pooling is kind of like lottery insurance: all of the members participate in the Tranzact "lottery", and whenever
-one member wins, the pool gets the reward and distributes it to all of the members, minus a small fee. 1.75 XCH is divided between the pool members, and 0.25 XCH goes directly to the farmer that won that block. As the winner of the block, you would also earn a small piece of that 1.75, based on how much space you have, and how the pool decides to distribute rewards.
+one member wins, the pool gets the reward and distributes it to all of the members, minus a small fee. 1.75 TRZ is divided between the pool members, and 0.25 TRZ goes directly to the farmer that won that block. As the winner of the block, you would also earn a small piece of that 1.75, based on how much space you have, and how the pool decides to distribute rewards.
 
 ## How to Start Pooling in 6 Steps
 
@@ -31,13 +31,13 @@ and in the wallet tab in the top right, it should say `Synced` as well.
 
 IMPORTANT: If you are using the same key (24 words) on more than one computer, you should update both computers to 1.2+ before creating your plot NFT. If you have already created the plot NFT and the second computer is running a version older than 1.2, it will not be able to see the plot NFT. This can be fixed by shutting down the application on the second computer, and deleting the `~/.tranzact/wallet/db` folder and all files inside of it.
 
-### Step 2: Receive some XCH
-To start pooling, you first need a tiny amount of tranzact in your wallet. You can ask your friends to send you some mojos 
-(1 mojo is 0.000000000001 XCH), or get some using  https://faucet.tranzact.net/. You can use the receive address on the "Wallets" page, and you can also create new receive addresses. Any of the receive addresses can be used, they are all part of the same wallet.
+### Step 2: Receive some TRZ
+To start pooling, you first need a tiny amount of tranzact in your wallet. You can ask your friends to send you some totos 
+(1 toto is 0.000000000001 TRZ), or get some using  https://faucet.tranzact.network/. You can use the receive address on the "Wallets" page, and you can also create new receive addresses. Any of the receive addresses can be used, they are all part of the same wallet.
 
 ### Step 3: Create Plot NFT
-Once you have some XCH in your wallet, go to the pool tab, and click on "Add a Plot NFT". You now have two options:
-1. Self pooling: this plot NFT will not be connected to any pools, and the 1.75 XCH will go directly into your wallet. This is different than OG (original) plots, since OG plots are locked in to self farming forever.
+Once you have some TRZ in your wallet, go to the pool tab, and click on "Add a Plot NFT". You now have two options:
+1. Self pooling: this plot NFT will not be connected to any pools, and the 1.75 TRZ will go directly into your wallet. This is different than OG (original) plots, since OG plots are locked in to self farming forever.
 From CLI: 
 ```bash
 tranzact plotnft create -s local
@@ -75,7 +75,7 @@ for those plots. This will get set automatically so that your plots find proofs 
 Each proof found will award you with `difficulty` points. Farmers with many plots will have a higher difficulty, to keep disk usage low.
 
 Points are a way to count how many proofs your plots found. Each k32 plot will get on average 10 points per day,
-independent of what the difficulty is. Points are NOT the same as Tranzact (XCH). Points are just a value that reflects how much farming you have done. Think of it as an accounting tool. It is the responsibility of the pool to periodically reward you with XCH based on how many points you obtain, and then reset your points back to 0. 
+independent of what the difficulty is. Points are NOT the same as Tranzact (TRZ). Points are just a value that reflects how much farming you have done. Think of it as an accounting tool. It is the responsibility of the pool to periodically reward you with TRZ based on how many points you obtain, and then reset your points back to 0. 
 
 To change pools, click on the "CHANGE POOL" button and enter the new pool URL. Note that changing pools has a waiting
 period that can be from a few minutes to an hour or so. Please do not shut down your application while this is happening. You can change pools as many times as you want, and there is no penalty or registration required for doing so. Be aware that if you change pools, your old pool is not obligated to pay you anymore, more than they already have.
@@ -112,7 +112,7 @@ Pool fees refer to the small cut that pools take when they distribute rewards to
 
 ### Blockchain Fees
 Blockchain fees are fees are paid to the creator of the block (farmers), to incentivize them to include your transaction. Fees are currently 0, but they are likely to rise as the blockchain gets more usage. When fees rise, you might have to
-pay small amounts of Tranzact to make transactions. Sending XCH to an address is a blockchain transaction, but creating a plot NFT, or changing pools is also a transaction, which requires fees. The user interface will be updated to include fields for fee amounts, and guidance will be provided here when fees become necessary.
+pay small amounts of Tranzact to make transactions. Sending TRZ to an address is a blockchain transaction, but creating a plot NFT, or changing pools is also a transaction, which requires fees. The user interface will be updated to include fields for fee amounts, and guidance will be provided here when fees become necessary.
 
 ### Invalid State
 If you enter into an invalid state, you need to re-join or change to self-pooling again. This can happen if you close
@@ -120,8 +120,8 @@ the GUI before a pool switching operation has finalized. Please click "change po
 
 
 ### Payout addresses
-The block reward is divided into two components, the 1.75 XCH pool portion and the 0.25 XCH farmer portion. The 0.25 XCH will go to your farmer target address, which is the same as the OG plots. This is configurable in the Farm tab of the GUI, or in the `config.yaml` under farmer.xch_target_address.
-The 1.75XCH gets paid out to the pool, and the payout instructions that the pool will use to pay you can be set in the config file in the pool_list section.
+The block reward is divided into two components, the 1.75 TRZ pool portion and the 0.25 TRZ farmer portion. The 0.25 TRZ will go to your farmer target address, which is the same as the OG plots. This is configurable in the Farm tab of the GUI, or in the `config.yaml` under farmer.xch_target_address.
+The 1.75TRZ gets paid out to the pool, and the payout instructions that the pool will use to pay you can be set in the config file in the pool_list section.
 
 
 ### Self Pooling

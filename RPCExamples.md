@@ -1,7 +1,7 @@
 # RPC examples
 
 Here you can see more examples if common uses of the tranzact RPC. This focuses on uses for creating, submitting, and viewing transactions.
-To try them out, download tranzact at tranzact.net, and paste the commands into the command line.
+To try them out, download tranzact at tranzact.network, and paste the commands into the command line.
 More details on other RPC apis are provided in the [RPC Interfaces documentation](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/RPC-Interfaces). 
 These are just a few examples, there are more things you can do that these.
 
@@ -20,7 +20,7 @@ These are just a few examples, there are more things you can do that these.
 
 ## 1. Get blockchain state
 ```bash
-curl --insecure --cert ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.crt --key ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.key -d '{"":""}' -H "Content-Type: application/json" -X POST https://localhost:8555/get_blockchain_state
+curl --insecure --cert ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.crt --key ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.key -d '{"":""}' -H "Content-Type: application/json" -X POST https://localhost:8673/get_blockchain_state
 
 # Response
 
@@ -93,7 +93,7 @@ curl --insecure --cert ~/.tranzact/mainnet/config/ssl/full_node/private_full_nod
 ## 2. Get public keys
 ```bash
 
-curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt --key ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.key -d '{"":""}' -H "Content-Type: application/json" -X POST https://localhost:9256/get_public_keys
+curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt --key ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.key -d '{"":""}' -H "Content-Type: application/json" -X POST https://localhost:8675/get_public_keys
 
 
 # Response
@@ -109,7 +109,7 @@ curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt 
 ## 3. Generate private key mnemonic
 ```bash
 
-curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt --key ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.key -d '{"":""}' -H "Content-Type: application/json" -X POST https://localhost:9256/generate_mnemonic
+curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt --key ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.key -d '{"":""}' -H "Content-Type: application/json" -X POST https://localhost:8675/generate_mnemonic
 
 # Response
 
@@ -171,7 +171,7 @@ curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt 
         "found",
         "raise",
         "exhibit"
-    ], "type": "new_wallet"}' -H "Content-Type: application/json" -X POST https://localhost:9256/add_key
+    ], "type": "new_wallet"}' -H "Content-Type: application/json" -X POST https://localhost:8675/add_key
     
 
 # Response 
@@ -184,7 +184,7 @@ curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt 
 
 ## 5. Get private key
 ```bash
-curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt --key ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.key -d '{"fingerprint":3967641394}' -H "Content-Type: application/json" -X POST https://localhost:9256/get_private_key
+curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt --key ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.key -d '{"fingerprint":3967641394}' -H "Content-Type: application/json" -X POST https://localhost:8675/get_private_key
 
 # Response
 {
@@ -201,7 +201,7 @@ curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt 
 ## 6. Generate new address
 Note that this is using HD wallets (child key) of one of the private keys you created. Use `log_in` to change private keys.
 ```bash
-curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt --key ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.key -d '{"wallet_id": 1, "new_address":true}' -H "Content-Type: application/json" -X POST https://localhost:9256/get_next_address
+curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt --key ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.key -d '{"wallet_id": 1, "new_address":true}' -H "Content-Type: application/json" -X POST https://localhost:8675/get_next_address
 
 # Response 
 {
@@ -215,7 +215,7 @@ curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt 
 Please see [this file](https://github.com/Tranzact-Network/tranzact-blockchain/blob/main/tests/wallet/rpc/test_wallet_rpc.py) if you want to see how to spend specific UTXOs (coins), provide a fee, pay to multiple addresses, etc.
 
 ```bash
-curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt --key ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.key -d '{"additions": [{"amount": 10000000, "puzzle_hash": "3fa549a708302b401c45cf387f8f03b4f76b7c9eabf567bea974f61dedf721e0"}]}' -H "Content-Type: application/json" -X POST https://localhost:9256/create_signed_transaction
+curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt --key ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.key -d '{"additions": [{"amount": 10000000, "puzzle_hash": "3fa549a708302b401c45cf387f8f03b4f76b7c9eabf567bea974f61dedf721e0"}]}' -H "Content-Type: application/json" -X POST https://localhost:8675/create_signed_transaction
 
 # Response
 {
@@ -288,7 +288,7 @@ curl --insecure --cert ~/.tranzact/mainnet/config/ssl/full_node/private_full_nod
                     "solution": "0xff80ffff01ffff33ffa03fa549a708302b401c45cf387f8f03b4f76b7c9eabf567bea974f61dedf721e0ff840098968080ffff33ffa055b9fe4c9ce0cef8ad574bf5a9158dc0db7848b96be1a98ab2806d8f0a376a08ff860197738845808080ff8080"
                 }
             ]
-        }}' -H "Content-Type: application/json" -X POST https://localhost:8555/push_tx
+        }}' -H "Content-Type: application/json" -X POST https://localhost:8673/push_tx
 
 
 # Response
@@ -299,7 +299,7 @@ curl --insecure --cert ~/.tranzact/mainnet/config/ssl/full_node/private_full_nod
 Note: this is referred to as "name" in the response for `create_signed_transaction`.
 
 ```bash
-curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt --key ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.key -d '{"tx_id":"0xa4fa635bd8c0500379760ac19e30eda0ad9811313e44ecef430dee349e793840"}' -H "Content-Type: application/json" -X POST https://localhost:8555/get_mempool_item_by_tx_id
+curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt --key ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.key -d '{"tx_id":"0xa4fa635bd8c0500379760ac19e30eda0ad9811313e44ecef430dee349e793840"}' -H "Content-Type: application/json" -X POST https://localhost:8673/get_mempool_item_by_tx_id
 
 
 # Response
@@ -395,7 +395,7 @@ curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt 
 Use this with all created coins, to confirm that a transaction's outputs are all confirmed on the blockchain
 
 ```bash
-curl --insecure --cert ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.crt --key ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.key  -H "Content-Type: application/json" -X POST https://localhost:8555/get_coin_record_by_name -d '{"name":"1fd60c070e821d785b65e10e5135e52d12c8f4d902a506f48bc1c5268b7bb45b"}'
+curl --insecure --cert ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.crt --key ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.key  -H "Content-Type: application/json" -X POST https://localhost:8673/get_coin_record_by_name -d '{"name":"1fd60c070e821d785b65e10e5135e52d12c8f4d902a506f48bc1c5268b7bb45b"}'
 
 {
     "coin_record": {
@@ -421,7 +421,7 @@ You can also query for the full block, or query for the block record by header h
 Block records are summaries of all the information about a block, and their use is recommended over full blocks most of the time.
 
 ```bash
-curl --insecure --cert ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.crt --key ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.key -d '{"height": 0}' -H "Content-Type: application/json" -X POST https://localhost:8555/get_block_record_by_height
+curl --insecure --cert ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.crt --key ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.key -d '{"height": 0}' -H "Content-Type: application/json" -X POST https://localhost:8673/get_block_record_by_height
 
 # Response
 
@@ -468,7 +468,7 @@ curl --insecure --cert ~/.tranzact/mainnet/config/ssl/full_node/private_full_nod
 Blocks contain much more data than block records, but are not as easy to use and might contain things that are not relevant, like VDF proofs, etc.
 
 ```bash
-curl --insecure --cert ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.crt --key ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.key -d '{"header_hash": "0xd780d22c7a87c9e01d98b49a0910f6701c3b95015741316b3fda042e5d7b81d2"}' -H "Content-Type: application/json" -X POST https://localhost:8555/get_block
+curl --insecure --cert ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.crt --key ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.key -d '{"header_hash": "0xd780d22c7a87c9e01d98b49a0910f6701c3b95015741316b3fda042e5d7b81d2"}' -H "Content-Type: application/json" -X POST https://localhost:8673/get_block
 
 # Response
 {

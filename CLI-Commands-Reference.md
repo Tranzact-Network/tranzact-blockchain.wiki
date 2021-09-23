@@ -10,7 +10,7 @@ Some examples:
 * `tranzact plots check -h`
 * `tranzact start -h`
 
-As with the rest of this project, this doc is a work-in-progress. Feel free to browse the [source code](https://github.com/Tranzact-Network/tranzact-blockchain/tree/main/tranzact/cmds) or the [Tranzact Proof of Space Construction Document](https://www.tranzact.net/assets/Tranzact_Proof_of_Space_Construction_v1.1.pdf) for more insight in the meantime.
+As with the rest of this project, this doc is a work-in-progress. Feel free to browse the [source code](https://github.com/Tranzact-Network/tranzact-blockchain/tree/tranzact/tranzact/cmds)
 
 # Locate the `tranzact` binary executable
 

@@ -5,7 +5,7 @@
 
 ### Tranzact - Short Version
 
-Tranzact is a new blockchain technology where your computer creates _plot_ files that you can _farm_ to potentially earn _Tranzact_ (XCH) coins. 
+Tranzact is a new blockchain technology where your computer creates _plot_ files that you can _farm_ to potentially earn _Tranzact_ (TRZ) coins. 
 
 ### Tranzact - Long Version
 
@@ -44,7 +44,7 @@ Once you have completed plots and are farming, you will see "Time to Win Coin" i
 
 ## How to Get Help
 * Read over the documents in [this Wiki](https://github.com/Tranzact-Network/tranzact-blockchain/wiki) first. Most of the information you need is here already.
-* Get support on the [Tranzact Keybase chat channels](https://keybase.io/team/tranzact_network.public). #beginner and #support is where you can get help
+* Get support on the [Tranzact Discord chat channels](https://discord.gg/r2HGpA73EU). #beginner and #support is where you can get help
 * Submit an issue here on Github
 
 ## The GUI - Graphical User Interface
@@ -168,15 +168,12 @@ One item to plan for is storage of plots as they fill storage quickly. As more p
 
 Look at the date/time indicated compared to your computer. If there is a 30 min difference and it has not caught up—on the windows menu—click View/Force reload. It will take 5 minutes and should restart the sync mode. It will make you click your key code button again to get in. It does not affect the plotting you are doing.
 
-**Groups to join on the [_tranzact_network.public_ Keybase](https://keybase.io/team/tranzact_network.public) chat:**
+**Groups to join on the [Discord](https://discord.gg/r2HGpA73EU) chat:**
 
 * \#announcements  -- most important as it tells you of new versions
-* \#beginner  -- read this one from the start -- many questions are answered
-* \#farming hardware
 * \#general
-* \#plotting-hardware
 * \#random 
-* \#testnet 
+
 
 ## Frequently Asked Questions
 

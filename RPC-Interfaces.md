@@ -3,10 +3,10 @@ TLS certificates are used to secure the communication.
 
 ### Default Ports:
 - Daemon: 55400
-- Full Node: 8555
+- Full Node: 8673
 - Farmer: 8559
 - Harvester: 8560
-- Wallet: 9256
+- Wallet: 8675
 
 ### HTTP/JSON
 The certificates must be used when calling the RPCs from the command line, make sure to use the correct certificates for the services you are calling.
@@ -41,7 +41,7 @@ More examples can be seen [here](https://github.com/Tranzact-Network/tranzact-bl
 
 curl --insecure --cert ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.crt \
 --key ~/.tranzact/mainnet/config/ssl/full_node/private_full_node.key \
--d '{}' -H "Content-Type: application/json" -X POST https://localhost:8555/get_blockchain_state | python -m json.tool
+-d '{}' -H "Content-Type: application/json" -X POST https://localhost:8673/get_blockchain_state | python -m json.tool
 
 # Response:
 
@@ -73,7 +73,7 @@ curl --insecure --cert ~/.tranzact/mainnet/config/ssl/full_node/private_full_nod
 
 curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt \
 --key ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.key -d '{"wallet_id": 1, "new_address":true}' \
--H "Content-Type: application/json" -X POST https://localhost:9256/get_next_address | python -m json.tool
+-H "Content-Type: application/json" -X POST https://localhost:8675/get_next_address | python -m json.tool
 
 # Response
 
@@ -90,7 +90,7 @@ curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt 
 
 curl --insecure --cert ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.crt \
 --key ~/.tranzact/mainnet/config/ssl/wallet/private_wallet.key -d '{"wallet_id": 1}' \
--H "Content-Type: application/json" -X POST https://localhost:9256/get_wallet_balance | python -m json.tool
+-H "Content-Type: application/json" -X POST https://localhost:8675/get_wallet_balance | python -m json.tool
 
 # Response
 {

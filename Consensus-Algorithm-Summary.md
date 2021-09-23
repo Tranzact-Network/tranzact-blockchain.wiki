@@ -10,7 +10,7 @@ The information on this page is out of date. The core consensus components of Tr
 The Tranzact blockchain and consensus algorithm aims to provide a more environmentally friendly,
 decentralized, and secure alternative to proof of work or proof of stake, while
 maintaing some of the key properties that make Nakamoto consensus desirable. A
-description of the algorithm can be reviewed in the [Tranzact Network greenpaper](https://www.tranzact.net/assets/TranzactGreenPaper.pdf) and an updated view is available in our [new consensus working doc](https://docs.google.com/document/d/1tmRIb7lgi4QfKkNaxuKOBHRmwbVlGL4f7EsBDr_5xZE/edit).
+description of the algorithm can be reviewed in the [Chia Network greenpaper](https://www.chia.net/assets/ChiaGreenPaper.pdf) and an updated view is available in our [new consensus working doc](https://docs.google.com/document/d/1tmRIb7lgi4QfKkNaxuKOBHRmwbVlGL4f7EsBDr_5xZE/edit).
 
 The main idea is that nodes called **Farmers** (as opposed to Bitcoin's miners), use
 their disk space to compete on finding blocks. Whereas in Bitcoin, owning 5% of the hashpower, or
@@ -23,7 +23,7 @@ Plots are lookup tables filled with
 hashes and pointers, which allow farmers to efficiently look up and find proofs of space which are cryptographic
 proofs of storage of arbitrary data. Farmers can create plots through the plotting process, which can take
 days of intensive CPU and disk usage. After that, they can farm with almost no cpu or electricity
-usage. More information on proofs of space and the exact construction can be found [here](https://www.tranzact.net/assets/Tranzact_Proof_of_Space_Construction_v1.1.pdf) and the running source code is in the [tranzactpos repository](https://github.com/Tranzact-Network/tranzactpos).
+usage. More information on proofs of space and the exact construction can be found [here](https://www.chia.net/assets/Tranzact_Proof_of_Space_Construction_v1.1.pdf) and the running source code is in the [tranzactpos repository](https://github.com/Tranzact-Network/tranzactpos).
 
 Whenever a new block is propagated through the network, all farmers check their hard drives to
 see if they have any very good proofs of space (analogous to someone checking their bingo card to
