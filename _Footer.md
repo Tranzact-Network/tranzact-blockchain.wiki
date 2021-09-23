@@ -1,1 +1,1 @@
-[Tranzact Network](https://tranzact.network)
+[Tranzact Network](https://www.tranzact.net/) - Green money for a digital world.
