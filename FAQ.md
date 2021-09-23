@@ -217,12 +217,7 @@ Your pending transaction can take a few minutes if blocks are full. If it's not 
 Known problem: After your wallet is resynced, any previous outgoing transactions will appear as incoming transaction at the block height you made the outgoing transaction.
 
 ## Where can I buy Tranzact?
-[Gate.io](https://www.gate.io/)
-* TRZ/USDT
-* TRZ/ETH
-
-[MXC](https://www.mxc.com/)
-* TRZ/USDT
+Nowhere right now..  So start farming.
 
 
 # Support/Miscellaneous
@@ -245,4 +240,4 @@ If you use the GUI, it will migrate from release to release for you. For both th
 
 ## How can I contribute?
 
-You should check out [CONTRIBUTING.md](https://github.com/Tranzact-Network/tranzact-blockchain/blob/master/CONTRIBUTING.md) in the repository but the quick answer is to please base your pull requests off the dev branch. The dev branch will only accept rebase merges or squash merges. You can help [translate the application](https://crowdin.com/project/tranzact-blockchain/) as well. Translating the GUI is especially useful and pretty easy to do with our Crowdin [Tranzact-Blockchain-GUI](https://crowdin.com/project/tranzact-blockchain) tool.
+You should check out [CONTRIBUTING.md](https://github.com/Tranzact-Network/tranzact-blockchain/blob/master/CONTRIBUTING.md) in the repository but the quick answer is to please base your pull requests off the dev branch. The dev branch will only accept rebase merges or squash merges
