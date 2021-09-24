@@ -30,12 +30,21 @@ The minimum plot size is k=32. Plots created with Beta 8 and newer version of th
 If you want more peers and better network connectivity, you should also try opening port 8655 on your router so other peers can connect to you. Follow [this](https://bitcoin.org/en/full-node#port-forwarding) guide but using port 8655 instead of 8333. This helps the network be more decentralized. For further details about sync issues and port 8655, visit the [Resolving Sync Issues](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Resolving-Sync-Issues---Port-8655) page.
 
 # Farming Tranzact with your existing Chia&reg; plots
-First find the mnemonic seed of the key that you created your Chia&reg; plots with (this can be obtained from the cli by typing "chia keys show --show-mnemonic-seed") or by clicking the eye icon beside your key on the "Select Key" page in the Chia&reg; GUI
+To start, find the mnemonic seed of the key that you created your Chia&reg; plots with.
+This key can be obtained from the cli:
+
+```bash
+
+chia keys show --show-mnemonic-seed
+
+```
+or by clicking the eye icon beside your key on the "Select Key" page in the Chia&reg; GUI
 
 ![GUI Icon](images/key_icon.png)
 
 ## CLI
 1. Create a plain text file with your mnemonic seed (all words in order with a single space between each one and no trailing or leading whitespace) and save it as seed.txt in your home directory.
+
 2. in the console:
 ```bash
 tranzact init
