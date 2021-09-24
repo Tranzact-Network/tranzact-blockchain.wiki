@@ -1,6 +1,6 @@
 To install the tranzact-blockchain, follow the instructions according to your operating system.
 
-## We request that you run timelords if possible
+# We request that you run timelords if possible
 We are a new network and we want to be able to support the capacity of the early network growth and prevent potential stalls by having ample timelords.  If you are installing from source, please econsider running a timelord. it will increase the stability of the network and will (slightly) increase your odds of winning a block if the network is ever stressed.
 
 # For Chia Farmers that want to join us

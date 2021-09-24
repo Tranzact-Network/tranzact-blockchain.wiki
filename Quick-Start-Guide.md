@@ -1,6 +1,9 @@
 ## Read the Beginners Guide First
 This is a more intermediate guide. If you have not read the [Beginners Guide](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Beginners-Guide), do that first.
 
+# We request that you run timelords if possible
+We are a new network and we want to be able to support the capacity of the early network growth and prevent potential stalls by having ample timelords.  If you are installing from source, please econsider running a timelord. it will increase the stability of the network and will (slightly) increase your odds of winning a block if the network is ever stressed.
+
 # For Chia Farmers that want to join us
 
 You can farm Tranzact using OG anf NFT Chia&reg; plots. And we would love to have you! 
