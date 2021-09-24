@@ -6,7 +6,7 @@ _**Tested on FreeBSD 11.3- and 11.4-RELEASE**_
 
 ## Upgrading Existing Tranzact Installs
 
-If you're upgrading from a previously built tranzact installation, exit from your previous venv environment (```deactivate```), create a new directory in which to place the latest Tranzact (e.g. ```mkdir ~/tranzact-1.0.5 && cd ~/tranzact-1.0.5```), clone the latest repo (```git clone https://github.com/Tranzact-Network/tranzact-blockchain.git -b latest```), enter it and create a new Python virtual environment within it (```python3 -m venv venv```). Now, activate the newest environment (```. venv/bin/activate```), upgrade pip (```pip install --upgrade pip```). Now you may skip down to the [clvm_rs install section](#clvm_rs) and begin there.
+If you're upgrading from a previously built tranzact installation, exit from your previous venv environment (```deactivate```), create a new directory in which to place the latest Tranzact (e.g. ```mkdir ~/tranzact-1.0.5 && cd ~/tranzact-1.0.5```), clone the latest repo (```git clone https://github.com/Tranzact-Network/tranzact-blockchain.git```), enter it and create a new Python virtual environment within it (```python3 -m venv venv```). Now, activate the newest environment (```. venv/bin/activate```), upgrade pip (```pip install --upgrade pip```). Now you may skip down to the [clvm_rs install section](#clvm_rs) and begin there.
 
 ***
 
@@ -110,9 +110,9 @@ pkg install screen tmux
 
 ```
 # Clone the latest tranzact-blockchain repository, via HTTP:
-git clone https://github.com/Tranzact-Network/tranzact-blockchain.git -b latest
+git clone https://github.com/Tranzact-Network/tranzact-blockchain.git
 # or with SSH:
-git clone git@github.com:Tranzact-Network/tranzact-blockchain.git -b latest
+git clone git@github.com:Tranzact-Network/tranzact-blockchain.git
 # Note: you can specify the branch by adding "--branch <version>" like: git clone http://github.com/Tranzact-Network/tranzact-blockchain.git --branch 1.0.1
 
 ```

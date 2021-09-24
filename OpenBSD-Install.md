@@ -13,10 +13,10 @@ doas -u tranzact ksh -l
 cd
 
 # clone repos
-git clone https://github.com/Tranzact-Network/tranzact-blockchain.git --branch latest
-git clone https://github.com/Tranzact-Network/clvm_rs.git --branch 0.1.7
+git clone https://github.com/Tranzact-Network/tranzact-blockchain.git
+git clone https://github.com/Chia-Network/clvm_rs.git --branch 0.1.7
 git clone https://github.com/PyO3/maturin.git --branch v0.10.3
-git clone https://github.com/timkuijsten/tranzactvdf.git --branch openbsd # tranzactvdf/pull/71
+git clone https://github.com/timkuijsten/chiavdf.git --branch openbsd # tranzactvdf/pull/71
 
 export BUILD_VDF_CLIENT=N
 

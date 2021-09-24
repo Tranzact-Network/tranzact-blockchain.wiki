@@ -1,6 +1,22 @@
 ## Read the Beginners Guide First
 This is a more intermediate guide. If you have not read the [Beginners Guide](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Beginners-Guide), do that first.
 
+# For Chia Farmers that want to join us
+
+You can farm Tranzact using OG anf NFT Chia&reg; plots. And we would love to have you! 
+
+However, in order to farm your Chia&reg; plots on this or any other fork, you are required to enter the mnemonic seed of the private key that you created those Chia&reg; plots with.
+
+If you have been farming to the same wallet of the private key that your plots were created with, as a precaution, and before farming any Chia&reg; fork, you should do the following. 
+
+1. Create a new Chia&reg; private key (which will create a new wallet).
+2. Move the XCH in the old wallet to the newly created wallet.
+3. Set the farming reward address in (home)/.chia/mainnet/config/config.yaml to the new wallet address and restart your Chia&reg; services.
+
+This will ensure that even if someone gets your mnemonic seed they would have no XCH to steal, and technically could only use it to farm your plots.
+
+We suggest anyone that is farming other forks do the same with those wallets.
+
 # Install
 To install tranzact-blockchain, follow [these install instructions](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL) according to your operating system. This software only supports 64 bit operating systems.
 
@@ -12,6 +28,63 @@ If you are using the MacOS or Windows builds, your keys are created during the f
 The minimum plot size is k=32. Plots created with Beta 8 and newer version of the tranzact software will work on mainnet.
 
 If you want more peers and better network connectivity, you should also try opening port 8655 on your router so other peers can connect to you. Follow [this](https://bitcoin.org/en/full-node#port-forwarding) guide but using port 8655 instead of 8333. This helps the network be more decentralized. For further details about sync issues and port 8655, visit the [Resolving Sync Issues](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Resolving-Sync-Issues---Port-8655) page.
+
+# Farming Tranzact with your existing Chia&reg; plots
+First find the mnemonic seed of the key that you created your Chia&reg; plots with (this can be obtained from the cli by typing "chia keys show --show-mnemonic-seed") or by clicking the eye icon beside your key on the "Select Key" page in the Chia&reg; GUI
+![GUI Icon](images/key_icon.png)
+
+## CLI
+1. Create a plain text file with your mnemonic seed (all words in order with a single space between each one and no trailing or leading whitespace) and save it as seed.txt in your home directory.
+2. in the console:
+```bash
+tranzact init
+
+tranzact keys add -f ~/seed.txt
+```
+3. you may get a permissions warning when you do this.  If so run:
+
+```bash
+tranzact init --fix-ssl-permissions
+```
+
+4. add your plot directories
+```bash
+
+tranzact plots add -d ~/your/plot/directory1
+tranzact plots add -d ~/your/plot/directory2
+```
+5. check that your plots are valid
+```bash
+tranzact plots check
+```
+6. start tranzact services
+```bash
+tranzact start all
+```
+
+7. check the chain status
+```bash
+tranzact show -s
+```
+
+8. check wallet status
+```bash
+tranzact wallet show
+```
+
+## GUI
+1. Open the Tranzact GUI and click the "IMOPRT FROM MNEMONICS (24 WORDS)" button.
+![GUI Icon](images/seed.png)
+
+2. Enter the 24 word mnemonic of your Chia&reg; plot key.
+
+3. Click on the "Plots" button on the left menu.
+
+3. Click on the "Add Plot Directory" link on the plots card.
+![GUI Icon](images/addplot.png)
+
+4. Add all of your Chia plot directories.
+
 
 # Using the Command-line Interface (CLI)
 

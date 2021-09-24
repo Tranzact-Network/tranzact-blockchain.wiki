@@ -42,7 +42,7 @@ python3 -c 'import platform; print(platform.architecture())'
 Then proceed with a relative usual install process:
 
 ```bash
-git clone https://github.com/Tranzact-Network/chia-blockchain.git -b latest
+git clone https://github.com/Tranzact-Network/chia-blockchain.git
 cd chia-blockchain
 
 sh install.sh

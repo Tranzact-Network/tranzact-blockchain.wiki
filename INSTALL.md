@@ -1,4 +1,24 @@
 To install the tranzact-blockchain, follow the instructions according to your operating system.
+
+## We request that you run timelords if possible
+We are a new network and we want to be able to support the capacity of the early network growth and prevent potential stalls by having ample timelords.  If you are installing from source, please econsider running a timelord. it will increase the stability of the network and will (slightly) increase your odds of winning a block if the network is ever stressed.
+
+# For Chia Farmers that want to join us
+
+You can farm Tranzact using OG anf NFT Chia&reg; plots. And we would love to have you! 
+
+However, in order to farm your Chia&reg; plots on this or any other fork, you are required to enter the mnemonic seed of the private key that you created those Chia&reg; plots with.
+
+If you have been farming to the same wallet of the private key that your plots were created with, as a precaution, and before farming any Chia&reg; fork, you should do the following. 
+
+1. Create a new Chia&reg; private key (which will create a new wallet).
+2. Move the XCH in the old wallet to the newly created wallet.
+3. Set the farming reward address in (home)/.chia/mainnet/config/config.yaml to the new wallet address and restart your Chia&reg; services.
+
+This will ensure that even if someone gets your mnemonic seed they would have no XCH to steal, and technically could only use it to farm your plots.
+
+We suggest anyone that is farming other forks do the same with those wallets.
+
 After installing, follow the remaining instructions in the [Quick Start Guide](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Quick-Start-Guide) to run the software. You should read the [release notes](https://github.com/Tranzact-Network/tranzact-blockchain/releases) and the wiki/repository [FAQ](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/FAQ).
 
 | Jump to: | [Windows](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#Windows) |[MacOS](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#MacOS) | [Ubuntu](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#ubuntudebian) | [CentOS / Red Hat](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#centosred-hatfedora) | [WSL2](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#WSL2) | [Amazon Linux 2](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/INSTALL#amazon-linux-2) |
@@ -21,10 +41,6 @@ Tranzact plot files are at least 108GB in size (for K32). To plot successfully r
 
 The Tranzact plotting process takes multiple of hours to complete. If the computer or hard drives goes to sleep during the plotting process, the plotting fails and you will need to start over. Please ensure all sleep, hibernate and power saving modes for your computer and hard drives are disabled before starting the Tranzact plotting process. In the future, Tranzact will have resume plot feature. In the meantime, if you do get a failed plot, delete all `*.tmp` files before starting a new plot.
 
-## Updating from Release Candidate to 1.0:
-
-Keys and configs from RC3 and newer should automatically migrate. For more details, read the [FAQ](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/FAQ#how-do-i-upgrade-and-keep-my-keys-and-plots). **No testnet/TTRZ coins migrate to mainnet. Mainnet coins are forever, however.**
-
 # Windows
 
 Install the Windows installer - [Latest Releases](https://github.com/Tranzact-Network/tranzact-blockchain/releases)
@@ -36,23 +52,34 @@ You can now proceed to the [Quick Start Guide](https://github.com/Tranzact-Netwo
 # macOS
 macOS Mojave (10.14.x) or newer is required.
 
-Install the macOS .dmg installer - [Latest Releases](https://github.com/Tranzact-Network/tranzact-blockchain/releases)
+<!--Install the macOS .dmg installer - [Latest Releases](https://github.com/Tranzact-Network/tranzact-blockchain/releases)
 
 When the installer first runs it will import or create multiple keys and add them to the macOS keychain. You may be prompted up to 3 times for your password. We suggest choosing "always allow."
 
-You can now proceed to the [Quick Start Guide](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Quick-Start-Guide)
+You can now proceed to the [Quick Start Guide](https://github.com/Tranzact-Network/tranzact-blockchain/wiki/Quick-Start-Guide)-->
 
 To build a development version, make sure [brew](https://brew.sh/) is available before starting the setup and that python 3.7 or newer is installed.
+
+To install the cli:
 ```bash
-git clone https://github.com/Tranzact-Network/tranzact-blockchain.git -b latest
+git clone https://github.com/Tranzact-Network/tranzact-blockchain.git
+
 cd tranzact-blockchain
 
 sh install.sh
+
 . ./activate
 
+sh install-timelord.sh
+
+```
+
+to install the gui:
+```bash
 sh install-gui.sh
 
 cd tranzact-blockchain-gui
+
 npm run electron &
 ```
 
@@ -69,12 +96,14 @@ sudo apt-get upgrade -y
 sudo apt install git -y
 
 # Checkout the source and install
-git clone https://github.com/Tranzact-Network/tranzact-blockchain.git -b latest --recurse-submodules
+git clone https://github.com/Tranzact-Network/tranzact-blockchain.git --recurse-submodules
 cd tranzact-blockchain
 
 sh install.sh
 
 . ./activate
+
+sh install-timelord.sh
 
 # The GUI requires you have Ubuntu Desktop or a similar windowing system installed.
 # You can not install and run the GUI as root
@@ -151,7 +180,7 @@ sudo tar -zxvf Python-3.7.7.tgz ; cd Python-3.7.7
 ./configure --enable-optimizations; sudo make -j$(nproc) altinstall; cd ..
 
 # Download and install the source version
-git clone https://github.com/Tranzact-Network/tranzact-blockchain.git -b latest
+git clone https://github.com/Tranzact-Network/tranzact-blockchain.git
 cd tranzact-blockchain
 
 sh install.sh
@@ -197,10 +226,12 @@ Then follow the steps below which are the same as the usual Ubuntu instructions 
 sudo apt-get update
 sudo apt-get upgrade -y
 
-git clone https://github.com/Tranzact-Network/tranzact-blockchain.git -b latest
+git clone https://github.com/Tranzact-Network/tranzact-blockchain.git
 cd tranzact-blockchain
 
 sh install.sh
+
+sh install-timelord.sh
 
 . ./activate
 
@@ -237,10 +268,12 @@ For maximum speed, `-t` and `-2` should be inside the WSL2 filesystem. Something
 sudo yum update -y
 sudo yum install python3 git -y
 
-git clone https://github.com/Tranzact-Network/tranzact-blockchain.git -b latest
+git clone https://github.com/Tranzact-Network/tranzact-blockchain.git
 cd tranzact-blockchain
 
 sh install.sh
 
 . ./activate
+
+sh install-timelord.sh
 
