@@ -31,6 +31,7 @@ If you want more peers and better network connectivity, you should also try open
 
 # Farming Tranzact with your existing Chia&reg; plots
 First find the mnemonic seed of the key that you created your Chia&reg; plots with (this can be obtained from the cli by typing "chia keys show --show-mnemonic-seed") or by clicking the eye icon beside your key on the "Select Key" page in the Chia&reg; GUI
+
 ![GUI Icon](images/key_icon.png)
 
 ## CLI
@@ -73,7 +74,8 @@ tranzact wallet show
 ```
 
 ## GUI
-1. Open the Tranzact GUI and click the "IMOPRT FROM MNEMONICS (24 WORDS)" button.
+1. Open the Tranzact GUI and click the "IMPORT FROM MNEMONICS (24 WORDS)" button.
+
 ![GUI Icon](images/seed.png)
 
 2. Enter the 24 word mnemonic of your Chia&reg; plot key.
@@ -81,6 +83,7 @@ tranzact wallet show
 3. Click on the "Plots" button on the left menu.
 
 3. Click on the "Add Plot Directory" link on the plots card.
+
 ![GUI Icon](images/addplot.png)
 
 4. Add all of your Chia plot directories.
