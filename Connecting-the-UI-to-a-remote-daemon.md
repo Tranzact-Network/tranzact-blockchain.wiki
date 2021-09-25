@@ -16,10 +16,10 @@ The following instructions are for a Linux-based farmer (daemon host) and Window
 
 In `config.yaml`, change `self_hostname` from `localhost` to `0.0.0.0`. This binds the daemon to all IPv4 addresses on the local machine.
 
-Next, open the port that the daemon is listening on (55400 by default). The UI assumes that the daemon is already running and it will _not_ attempt to start a remote daemon. Using [ufw](https://help.ubuntu.com/community/UFW) and restricting traffic to just the UI's host:
+Next, open the port that the daemon is listening on (52684 by default). The UI assumes that the daemon is already running and it will _not_ attempt to start a remote daemon. Using [ufw](https://help.ubuntu.com/community/UFW) and restricting traffic to just the UI's host:
 
 ````bash
-sudo ufw allow from <IP of UI machine> to any port 55400 proto tcp
+sudo ufw allow from <IP of UI machine> to any port 52684 proto tcp
 ````
 
 ### Copy the daemon's cert files
@@ -46,7 +46,7 @@ Find the `ui` section in `config.yaml` and specify the following settings:
 
 ````yaml
 daemon_host: <name or IP of the daemon host>
-daemon_port: 55400
+daemon_port: 52684
 daemon_ssl:
   private_crt: config/ssl/ui/private_daemon.crt
   private_key: config/ssl/ui/private_daemon.key
@@ -72,7 +72,7 @@ Double check that in the `ui` section the crt and key paths are correct. It _sho
 
 ### Has the daemon been bound to a routable IP address?
 
-On the daemon host run `sudo netstat -tulpn | grep 55400` or your OS's equivalent. It should show something similar to `tcp        0    0 0.0.0.0:55400    0.0.0.0:*    LISTEN    2925/tranzact_daemon`.
+On the daemon host run `sudo netstat -tulpn | grep 52684` or your OS's equivalent. It should show something similar to `tcp        0    0 0.0.0.0:52684    0.0.0.0:*    LISTEN    2925/tranzact_daemon`.
 
 If you see `127.0.0.1` it means you haven't changed the daemon's bind IP address. The loopback address is not routable on the network. Double check that `self_hostname: 0.0.0.0` is correct in the config. Also, make sure you have fully restarted the daemon:
 
@@ -83,9 +83,9 @@ tranzact start farmer
 
 ### Is the daemon's port opened on the firewall?
 
-Run `sudo ufw status | grep 55400` or your OS and firewall equivalent. You should see something like `55400/tcp                  ALLOW`.
+Run `sudo ufw status | grep 52684` or your OS and firewall equivalent. You should see something like `52684/tcp                  ALLOW`.
 
 ### Is VMWare Plugin Service bound to daemon port?
 
-Verify that the default port 55400 is not bound to VMWare Plugin or other service on the daemon host. If pre-bound, stop that other service or change the `daemon_port` value in `config.yaml`. `netstat -tulpn` includes the process name of listeners. It should be `tranzact_daemon`.
+Verify that the default port 52684 is not bound to VMWare Plugin or other service on the daemon host. If pre-bound, stop that other service or change the `daemon_port` value in `config.yaml`. `netstat -tulpn` includes the process name of listeners. It should be `tranzact_daemon`.
 

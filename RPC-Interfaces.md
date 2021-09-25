@@ -2,10 +2,10 @@ The tranzact node and services come with a JSON rpc api server that allows you t
 TLS certificates are used to secure the communication.
 
 ### Default Ports:
-- Daemon: 55400
+- Daemon: 52684
 - Full Node: 8673
-- Farmer: 8559
-- Harvester: 8560
+- Farmer: 8649
+- Harvester: 8660
 - Wallet: 8675
 
 ### HTTP/JSON

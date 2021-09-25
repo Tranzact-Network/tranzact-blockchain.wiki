@@ -24,7 +24,7 @@ Then for each harvester, follow these steps:
 
 **NOTE:** For step 4, you are using a copy of your `/ca` directory from your main machine temporarily. DO NOT replace the `/ca` folder on your harvester. Put the `/ca` directory into a temp folder on your harvester. You're going to show your harvester these files temporarily and then you can delete the `/ca` directory in your temp folder. 
 
-1. Make sure your **main** machines IP address on port 8447 is accessible by your harvester machines
+1. Make sure your **main** machines IP address on port 8647 is accessible by your harvester machines
 2. Shut down all tranzact daemon processes with `tranzact stop all -d`
 3. Make a backup of any settings in your harvester
 4. Run `tranzact init -c [directory]` on your harvester, where `[directory]` is the copy of your **main** machine `/ca` directory that you put in a temp folder. This command creates a new certificate signed by your **main** machine's CA.
@@ -37,7 +37,7 @@ harvester:
     key: config/ssl/ca/tranzact_ca.key
   farmer_peer:
     host: Main.Machine.IP
-    port: 8447
+    port: 8647
 ```
 
 For example, this section would look like:
@@ -48,7 +48,7 @@ harvester:
     key: config/ssl/ca/tranzact_ca.key
   farmer_peer:
     host: 192.168.1.23
-    port: 8447
+    port: 8647
 ```
 6. Launch the harvester by running CLI `tranzact start harvester -r` and you should see a new connection on your main machine in your INFO level logs.
 7. To stop the harvester, you run CLI `tranzact stop harvester`
