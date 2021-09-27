@@ -3,22 +3,30 @@ This is a more intermediate guide. If you have not read the [Beginners Guide](ht
 
 # If you are farming the Maize fork:
 
-We were informed by a user that we had some internal colliding ports with the Maize fork.  Unfortunately one of those collisions was with our full node port 8655 and Maize's rpc port. This collision will not allow you to connect to tranzact peers while running the Maize full node.  
+We were informed by a user that we had some conflicting ports with the Maize fork.  Unfortunately one of those conflicts was with our full node tcp port (8655) and Maize's full node rpc port. This conflict will not allow you to connect to tranzact peers while running the Maize full node.
 
 Therefore, if you want to mine Maize alongside our fork, please use the following workaround.
 
 1. Make sure you have updated Tranzact to the newest version.
-2. Stop all Tranzact and Maize services "pkill tranzact && pkill maize"
+2. Stop all Tranzact and Maize services:
+```bash
+pkill tranzact && pkill maize
+```
 3. Open the Maize config file (home)/.maize/mainnet/config/config.yaml
 4. Find and replace 8655 with 8677 in the Maize config.yaml file
-5. Start all Tranzact services "tranzact start all".
-6. Start all Maize services "maize start all".
+5. Start all Tranzact services:
+```bash
+tranzact start all
+```
+6. Start all Maize services:
+```bash
+maize start all
+```
 
 # We request that you run timelords if possible
-We are a new network and we want to be able to support the capacity of the early network growth and prevent potential stalls by having ample timelords.  If you are installing from source, please econsider running a timelord. it will increase the stability of the network and will (slightly) increase your odds of winning a block if the network is ever stressed.
+We are a new network and we want to be able to support the capacity of the early network growth and prevent potential stalls by having ample timelords.  If you are installing from source, please consider running a timelord. it will increase the stability of the network and will (slightly) increase your odds of winning a block if the network is ever stressed.
 
 # For Chia Farmers that want to join us
-
 You can farm Tranzact using OG anf NFT Chia&reg; plots. And we would love to have you! 
 
 However, in order to farm your Chia&reg; plots on this or any other fork, you are required to enter the mnemonic seed of the private key that you created those Chia&reg; plots with.
