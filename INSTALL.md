@@ -151,10 +151,9 @@ git status
 
 # git status should say "nothing to commit, working tree clean", 
 # if you have uncommitted changes, RELEASE.dev0 will be reported.
-
-sh install.sh
-
 . ./activate
+
+sh install-timelord.sh
 
 tranzact init
 
@@ -207,6 +206,8 @@ cd tranzact-blockchain
 sh install.sh
 . ./activate
 
+sh install-timelord.sh
+
 # The GUI requires a windowing system to be installed.
 # You can not install and run the GUI as root
 
@@ -252,9 +253,9 @@ cd tranzact-blockchain
 
 sh install.sh
 
-sh install-timelord.sh
-
 . ./activate
+
+sh install-timelord.sh
 
 ```
 Running a standalone Windows wallet gui is deprecated but may return in later versions. You can run the Windows version and share keys. You can also plot in WSL2 and migrate the plots to a Windows farmed plot directory.
